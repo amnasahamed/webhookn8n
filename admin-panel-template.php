@@ -401,8 +401,14 @@
                     </div>
                 </div>
 
-                <!-- Save Button -->
-                <div style="margin-top: 32px; padding-top: 24px; border-top: 2px solid #E5E7EB;">
+                <!-- Sticky Save Button Section -->
+                <div class="n8n-save-section">
+                    <div class="n8n-save-hint">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <span>Remember to save your changes before leaving this page</span>
+                    </div>
                     <button type="submit" class="n8n-btn n8n-btn-primary">
                         💾 Save All Settings
                     </button>
