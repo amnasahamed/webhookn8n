@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>N8N Chat Widget - Standalone Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+
+        .test-box {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .status {
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+
+        .success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        button {
+            background: #4F46E5;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        button:hover {
+            background: #4338CA;
+        }
+
+        pre {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="test-box">
+        <h1>🔧 N8N Chat Widget - Diagnostic Test</h1>
+        <p>This page will help you diagnose why the chat widget isn't showing.</p>
+    </div>
+
+    <div class="test-box">
+        <h2>Step 1: Check Plugin Files</h2>
+        <p>Verify that the plugin files exist in your WordPress installation.</p>
+        <div id="file-check"></div>
+        <button onclick="checkFiles()">Check Files</button>
+    </div>
+
+    <div class="test-box">
+        <h2>Step 2: Check WordPress Settings</h2>
+        <p>Go to your WordPress admin and verify:</p>
+        <ul>
+            <li>Plugin is <strong>activated</strong> (Plugins menu)</li>
+            <li>Settings → N8N Chat Pro → <strong>"Enable Floating Widget"</strong> is checked</li>
+            <li>Click <strong>Save Changes</strong></li>
+        </ul>
+        <div class="info">
+            <strong>Path:</strong> WordPress Admin → Settings → N8N Chat Pro
+        </div>
+    </div>
+
+    <div class="test-box">
+        <h2>Step 3: Test Shortcode</h2>
+        <p>Create a test page in WordPress with this shortcode:</p>
+        <pre>[n8n_chat]</pre>
+        <p>If the shortcode works but floating widget doesn't, it's a settings issue.</p>
+    </div>
+
+    <div class="test-box">
+        <h2>Step 4: Browser Console Check</h2>
+        <p>Open your WordPress site and check for JavaScript errors:</p>
+        <ol>
+            <li>Press <code>F12</code> (or right-click → Inspect)</li>
+            <li>Go to <strong>Console</strong> tab</li>
+            <li>Look for red error messages</li>
+        </ol>
+        <button onclick="runConsoleTest()">Run Console Test</button>
+        <div id="console-results"></div>
+    </div>
+
+    <div class="test-box">
+        <h2>Step 5: Network Check</h2>
+        <p>Verify that plugin files are loading:</p>
+        <ol>
+            <li>Press <code>F12</code> → <strong>Network</strong> tab</li>
+            <li>Refresh your WordPress site</li>
+            <li>Search for: <code>style.css</code>, <code>script.js</code></li>
+            <li>Status should be <strong>200 OK</strong></li>
+        </ol>
+        <div class="info">
+            <strong>Expected URLs:</strong><br>
+            • /wp-content/plugins/n8nchatwidget/style.css<br>
+            • /wp-content/plugins/n8nchatwidget/script.js<br>
+            • https://cdn.jsdelivr.net/.../emoji-button/...
+        </div>
+    </div>
+
+    <div class="test-box">
+        <h2>Step 6: HTML Check</h2>
+        <p>Check if the widget HTML is in the page:</p>
+        <button onclick="checkHTML()">Check for Widget HTML</button>
+        <div id="html-results"></div>
+    </div>
+
+    <div class="test-box">
+        <h2>Step 7: Quick Fixes</h2>
+        <button onclick="clearCache()">Clear Browser Cache</button>
+        <button onclick="window.location.reload(true)">Hard Refresh</button>
+        <button onclick="openIncognito()">Open in Incognito</button>
+    </div>
+
+    <div class="test-box">
+        <h2>Common Solutions</h2>
+        <div class="info">
+            <h3>✅ Solution 1: Enable in Settings</h3>
+            <p>WordPress Admin → Settings → N8N Chat Pro → Check "Enable Floating Widget" → Save</p>
+        </div>
+        <div class="info">
+            <h3>✅ Solution 2: Clear All Caches</h3>
+            <p>Clear WordPress cache, browser cache, and try incognito mode</p>
+        </div>
+        <div class="info">
+            <h3>✅ Solution 3: Check Plugin Activation</h3>
+            <p>WordPress Admin → Plugins → Make sure "N8N Chat Widget Pro" shows "Deactivate"</p>
+        </div>
+        <div class="info">
+            <h3>✅ Solution 4: Use Shortcode</h3>
+            <p>If floating widget doesn't work, add [n8n_chat] shortcode to a page</p>
+        </div>
+    </div>
+
+    <div class="test-box">
+        <h2>System Information</h2>
+        <div id="system-info"></div>
+        <button onclick="getSystemInfo()">Get System Info</button>
+    </div>
+
+    <script>
+        function checkFiles() {
+            const results = document.getElementById('file-check');
+            results.innerHTML = '<div class="info">Checking files... (This test works best when run from WordPress)</div>';
+
+            // In a real WordPress environment, these would be actual checks
+            results.innerHTML += `
+                <div class="info">
+                    <strong>Expected Plugin Location:</strong><br>
+                    /wp-content/plugins/n8nchatwidget/<br><br>
+                    <strong>Required Files:</strong><br>
+                    • n8n-chat-widget.php (22 KB)<br>
+                    • style.css (16 KB)<br>
+                    • script.js (20 KB)<br>
+                    • README.md, QUICKSTART.md, etc.
+                </div>
+            `;
+        }
+
+        function runConsoleTest() {
+            const results = document.getElementById('console-results');
+            let output = '<h3>Console Test Results:</h3>';
+
+            // Check if running in WordPress
+            if (typeof wp === 'undefined') {
+                output += '<div class="error">⚠️ Not running in WordPress environment</div>';
+            }
+
+            // Check for n8nSettings
+            if (typeof n8nSettings === 'undefined') {
+                output += '<div class="error">❌ n8nSettings not found - Plugin scripts not loaded</div>';
+            } else {
+                output += '<div class="success">✅ n8nSettings found - Plugin is loading</div>';
+                output += '<pre>' + JSON.stringify(n8nSettings, null, 2) + '</pre>';
+            }
+
+            // Check for EmojiButton
+            if (typeof EmojiButton === 'undefined') {
+                output += '<div class="error">⚠️ EmojiButton not loaded (CDN might be blocked)</div>';
+            } else {
+                output += '<div class="success">✅ EmojiButton loaded</div>';
+            }
+
+            results.innerHTML = output;
+        }
+
+        function checkHTML() {
+            const results = document.getElementById('html-results');
+            let output = '<h3>HTML Check Results:</h3>';
+
+            // Check for widget elements
+            const widget = document.querySelector('.n8n-floating-widget');
+            const toggle = document.querySelector('.n8n-chat-toggle');
+            const container = document.querySelector('.chat-container');
+
+            if (widget) {
+                output += '<div class="success">✅ Found .n8n-floating-widget</div>';
+            } else {
+                output += '<div class="error">❌ .n8n-floating-widget not found</div>';
+            }
+
+            if (toggle) {
+                output += '<div class="success">✅ Found .n8n-chat-toggle button</div>';
+            } else {
+                output += '<div class="error">❌ .n8n-chat-toggle not found</div>';
+            }
+
+            if (container) {
+                output += '<div class="success">✅ Found .chat-container</div>';
+            } else {
+                output += '<div class="error">❌ .chat-container not found</div>';
+            }
+
+            if (!widget && !toggle && !container) {
+                output += '<div class="error"><strong>Widget HTML is not in the page!</strong><br>This means:<br>• Plugin might not be activated<br>• Floating widget is disabled in settings<br>• PHP error preventing rendering</div>';
+            }
+
+            results.innerHTML = output;
+        }
+
+        function getSystemInfo() {
+            const results = document.getElementById('system-info');
+            const info = {
+                'User Agent': navigator.userAgent,
+                'Screen Size': window.screen.width + ' x ' + window.screen.height,
+                'Viewport': window.innerWidth + ' x ' + window.innerHeight,
+                'Browser': navigator.appName,
+                'Platform': navigator.platform,
+                'Language': navigator.language,
+                'Cookies Enabled': navigator.cookieEnabled,
+                'Online': navigator.onLine
+            };
+
+            let output = '<pre>';
+            for (let key in info) {
+                output += key + ': ' + info[key] + '\n';
+            }
+            output += '</pre>';
+
+            results.innerHTML = output;
+        }
+
+        function clearCache() {
+            alert('To clear browser cache:\n\n' +
+                'Chrome/Edge: Ctrl+Shift+Delete\n' +
+                'Firefox: Ctrl+Shift+Delete\n' +
+                'Safari: Cmd+Option+E\n\n' +
+                'Or use Incognito/Private mode');
+        }
+
+        function openIncognito() {
+            alert('To open in Incognito/Private mode:\n\n' +
+                'Chrome: Ctrl+Shift+N (Cmd+Shift+N on Mac)\n' +
+                'Firefox: Ctrl+Shift+P (Cmd+Shift+P on Mac)\n' +
+                'Safari: Cmd+Shift+N\n' +
+                'Edge: Ctrl+Shift+N\n\n' +
+                'Then navigate to your WordPress site');
+        }
+
+        // Auto-run some checks on page load
+        window.addEventListener('load', function () {
+            setTimeout(function () {
+                runConsoleTest();
+                checkHTML();
+            }, 1000);
+        });
+    </script>
+
+    <div class="test-box">
+        <h2>📞 Still Need Help?</h2>
+        <p>If the widget still doesn't show after trying all the above:</p>
+        <ol>
+            <li>Take a screenshot of the Console tab (F12)</li>
+            <li>Take a screenshot of the Network tab showing the plugin files</li>
+            <li>Note your WordPress version and PHP version</li>
+            <li>List any other active plugins</li>
+            <li>Share your theme name</li>
+        </ol>
+        <p>Check <strong>TROUBLESHOOTING.md</strong> in the plugin folder for more detailed help.</p>
+    </div>
+</body>
+
+</html>
